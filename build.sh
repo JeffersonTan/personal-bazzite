@@ -12,46 +12,46 @@ RELEASE="$(rpm -E %fedora)"
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-# rpm-ostree install screen
-rpm-ostree install android-tools
-rpm-ostree install docker-compose
-rpm-ostree install dnf-plugins-core
-rpm-ostree install hplip
-rpm-ostree install hplip-common
-rpm-ostree install hplip-gui
-rpm-ostree install hplip-libs
-rpm-ostree install ImageMagick
-rpm-ostree install ImageMagick-heic
-rpm-ostree install ImageMagick-libs
-rpm-ostree install libheif
-rpm-ostree install libjxl-utils
-rpm-ostree install nodejs
-rpm-ostree install powerline-fonts
-rpm-ostree install virt-manager
-rpm-ostree install zsh
-rpm-ostree install zoxide
-rpm-ostree install virt-manager
-rpm-ostree install virt-manager-common
-rpm-ostree install libvirt-daemon-kvm
-rpm-ostree install libvirt-glib
-rpm-ostree install libvirt-ssh-proxy
-rpm-ostree install NetworkManager-l2tp-gnome
+# dnf install screen
+dnf install android-tools
+dnf install docker-compose
+dnf install dnf-plugins-core
+dnf install hplip
+dnf install hplip-common
+dnf install hplip-gui
+dnf install hplip-libs
+dnf install ImageMagick
+dnf install ImageMagick-heic
+dnf install ImageMagick-libs
+dnf install libheif
+dnf install libjxl-utils
+dnf install nodejs
+dnf install powerline-fonts
+dnf install virt-manager
+dnf install zsh
+dnf install zoxide
+dnf install virt-manager
+dnf install virt-manager-common
+dnf install libvirt-daemon-kvm
+dnf install libvirt-glib
+dnf install libvirt-ssh-proxy
+dnf install NetworkManager-l2tp-gnome
 
 ### Install HP drivers
 # echo "Installing HP bullcrap"
 
-# rpm-ostree install /tmp/hplip-plugin-latest-1.x86_64.rpm
+# dnf install /tmp/hplip-plugin-latest-1.x86_64.rpm
 
 # this would install a package from rpmfusion
-# rpm-ostree install vlc
+# dnf install vlc
 
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
 
 # Install lsfg-vk
-wget -c https://copr.fedorainfracloud.org/coprs/jackgreiner/lsfg-vk-git/repo/fedora-42/jackgreiner-lsfg-vk-git-fedora-42.repo && mv "jackgreiner-lsfg-vk-git-fedora-42.repo" "/etc/yum.repos.d/_copr_jackgreiner-lsfg-vk-git-fedora-42.repo"
-rpm-ostree install lsfg-vk-ui
+# wget -c https://copr.fedorainfracloud.org/coprs/jackgreiner/lsfg-vk-git/repo/fedora-42/jackgreiner-lsfg-vk-git-fedora-42.repo && mv "jackgreiner-lsfg-vk-git-fedora-42.repo" "/etc/yum.repos.d/_copr_jackgreiner-lsfg-vk-git-fedora-42.repo"
+# dnf install lsfg-vk-ui
 
 # ### Install Windscribe
 # echo "Installing Windscribe VPN"
@@ -64,7 +64,7 @@ rpm-ostree install lsfg-vk-ui
 # mkdir -p /var/opt
 
 # curl -Lo windscribe.rpm https://windscribe.com/install/desktop/linux_rpm_x64
-# rpm-ostree install windscribe.rpm
+# dnf install windscribe.rpm
 
 # mv "/opt/$PACKAGE_OPT_NAME" "$OPT_PATH"
 
