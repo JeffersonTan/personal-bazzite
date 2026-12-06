@@ -1,6 +1,6 @@
 # Personal Bazzite GNOME
 
-This is my personal Bazzite GNOME image. The only thing I've added so far are Windscribe support.
+This is my personal Bazzite GNOME image. Over the years it has grown quite a bit, I have installed a bunch of (probably) stuff I don't need but are nice to have.
 
 # Purpose
 
