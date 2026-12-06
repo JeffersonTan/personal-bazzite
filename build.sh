@@ -13,29 +13,29 @@ RELEASE="$(rpm -E %fedora)"
 
 # this installs a package from fedora repos
 # dnf install screen
-dnf install android-tools
-dnf install docker-compose
-dnf install dnf-plugins-core
-dnf install hplip
-dnf install hplip-common
-dnf install hplip-gui
-dnf install hplip-libs
-dnf install ImageMagick
-dnf install ImageMagick-heic
-dnf install ImageMagick-libs
-dnf install libheif
-dnf install libjxl-utils
-dnf install nodejs
-dnf install powerline-fonts
-dnf install virt-manager
-dnf install zsh
-dnf install zoxide
-dnf install virt-manager
-dnf install virt-manager-common
-dnf install libvirt-daemon-kvm
-dnf install libvirt-glib
-dnf install libvirt-ssh-proxy
-dnf install NetworkManager-l2tp-gnome
+dnf install android-tools -y
+dnf install docker-compose -y
+dnf install dnf-plugins-core -y
+dnf install hplip -y
+dnf install hplip-common -y
+dnf install hplip-gui -y
+dnf install hplip-libs -y
+dnf install ImageMagick -y
+dnf install ImageMagick-heic -y
+dnf install ImageMagick-libs -y
+dnf install libheif -y
+dnf install libjxl-utils -y
+dnf install nodejs -y
+dnf install powerline-fonts -y
+dnf install virt-manager -y
+dnf install zsh -y
+dnf install zoxide -y
+dnf install virt-manager -y
+dnf install virt-manager-common -y
+dnf install libvirt-daemon-kvm -y
+dnf install libvirt-glib -y
+dnf install libvirt-ssh-proxy -y
+dnf install NetworkManager-l2tp-gnome -y
 
 ### Install HP drivers
 # echo "Installing HP bullcrap"
