@@ -39,10 +39,10 @@ ARG SOURCE_SUFFIX="-gnome"
 ARG SOURCE_TAG="latest"
 
 # Build HP plugin
-FROM fedora-minimal:38 as builder
+# FROM fedora-minimal:38 as builder
 
 # Install build tools
-RUN dnf5 install -y git rpmdevtools crudini
+# RUN dnf5 install -y git rpmdevtools crudini
 
 # Prepare build directory
 # RUN rpmdev-setuptree && \
@@ -86,7 +86,8 @@ COPY build.sh /root/build.sh
 
 RUN mkdir -p /var/lib/alternatives && \
     /root/build.sh && \
-    ostree container commit
+    # ostree container commit
+    bootc container lint
 ## NOTES:
 # - /var/lib/alternatives is required to prevent failure with some RPM installs
 # - All RUN commands must end with ostree container commit
