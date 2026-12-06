@@ -45,29 +45,29 @@ FROM fedora-minimal:38 as builder
 RUN dnf5 install -y git rpmdevtools crudini
 
 # Prepare build directory
-RUN rpmdev-setuptree && \
+# RUN rpmdev-setuptree && \
 
-    # Download the .spec for building an RPM
-    git clone 'https://gitlab.com/greysector/rpms/hplip-plugin.git' && \
-    mv hplip-plugin/hplip-plugin.spec /root/rpmbuild/SPECS/ && \
-    mv hplip-plugin/* /root/rpmbuild/SOURCES/ && \
+#     # Download the .spec for building an RPM
+#     git clone 'https://gitlab.com/greysector/rpms/hplip-plugin.git' && \
+#     mv hplip-plugin/hplip-plugin.spec /root/rpmbuild/SPECS/ && \
+#     mv hplip-plugin/* /root/rpmbuild/SOURCES/ && \
  
-    # Download HP's plugins and move it to SOURCES
-    HPLIP_VERSION=`grep -Eo '[0-9]\.[0-9].\.[0-9]' /root/rpmbuild/SPECS/hplip-plugin.spec | head -1` && \
-    curl -Lo hplip-${HPLIP_VERSION}-plugin.run https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-${HPLIP_VERSION}-plugin.run && \
-    curl -Lo hplip-${HPLIP_VERSION}-plugin.run.asc https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-${HPLIP_VERSION}-plugin.run.asc && \
-    mv hplip-${HPLIP_VERSION}-plugin.* /root/rpmbuild/SOURCES/
+#     # Download HP's plugins and move it to SOURCES
+#     HPLIP_VERSION=`grep -Eo '[0-9]\.[0-9].\.[0-9]' /root/rpmbuild/SPECS/hplip-plugin.spec | head -1` && \
+#     curl -Lo hplip-${HPLIP_VERSION}-plugin.run https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-${HPLIP_VERSION}-plugin.run && \
+#     curl -Lo hplip-${HPLIP_VERSION}-plugin.run.asc https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-${HPLIP_VERSION}-plugin.run.asc && \
+#     mv hplip-${HPLIP_VERSION}-plugin.* /root/rpmbuild/SOURCES/
 
-RUN echo "Building hplip-plugin RPM" && \
-    cd /root/rpmbuild && \
+# RUN echo "Building hplip-plugin RPM" && \
+#     cd /root/rpmbuild && \
 
-    # Confirm that the file exists
-    ls -lh /root/rpmbuild/SPECS/hplip-plugin.spec && \
-    rpmbuild -bb /root/rpmbuild/SPECS/hplip-plugin.spec
+#     # Confirm that the file exists
+#     ls -lh /root/rpmbuild/SPECS/hplip-plugin.spec && \
+#     rpmbuild -bb /root/rpmbuild/SPECS/hplip-plugin.spec
 
-RUN ls /root/rpmbuild/RPMS/x86_64/hplip-plugin-*-1.x86_64.rpm && \
-    HPLIP_VERSION=`ls /root/rpmbuild/RPMS/x86_64/hplip-plugin-*-1.x86_64.rpm | grep -Eo '[0-9]\.[0-9].\.[0-9]'` && \
-    mv /root/rpmbuild/RPMS/x86_64/hplip-plugin-${HPLIP_VERSION}-1.x86_64.rpm /root/rpmbuild/RPMS/x86_64/hplip-plugin-latest-1.x86_64.rpm
+# RUN ls /root/rpmbuild/RPMS/x86_64/hplip-plugin-*-1.x86_64.rpm && \
+#     HPLIP_VERSION=`ls /root/rpmbuild/RPMS/x86_64/hplip-plugin-*-1.x86_64.rpm | grep -Eo '[0-9]\.[0-9].\.[0-9]'` && \
+#     mv /root/rpmbuild/RPMS/x86_64/hplip-plugin-${HPLIP_VERSION}-1.x86_64.rpm /root/rpmbuild/RPMS/x86_64/hplip-plugin-latest-1.x86_64.rpm
 
 ### 2. SOURCE IMAGE
 ## this is a standard Containerfile FROM using the build ARGs above to select the right upstream image

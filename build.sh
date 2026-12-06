@@ -38,9 +38,9 @@ rpm-ostree install libvirt-ssh-proxy
 rpm-ostree install NetworkManager-l2tp-gnome
 
 ### Install HP drivers
-echo "Installing HP bullcrap"
+# echo "Installing HP bullcrap"
 
-rpm-ostree install /tmp/hplip-plugin-latest-1.x86_64.rpm
+# rpm-ostree install /tmp/hplip-plugin-latest-1.x86_64.rpm
 
 # this would install a package from rpmfusion
 # rpm-ostree install vlc
@@ -53,31 +53,29 @@ systemctl enable podman.socket
 wget -c https://copr.fedorainfracloud.org/coprs/jackgreiner/lsfg-vk-git/repo/fedora-42/jackgreiner-lsfg-vk-git-fedora-42.repo && mv "jackgreiner-lsfg-vk-git-fedora-42.repo" "/etc/yum.repos.d/_copr_jackgreiner-lsfg-vk-git-fedora-42.repo"
 rpm-ostree install lsfg-vk-ui
 
-: '
-### Install Windscribe
-echo "Installing Windscribe VPN"
+# ### Install Windscribe
+# echo "Installing Windscribe VPN"
 
-PACKAGE_NAME="Windscribe"
-PACKAGE_OPT_NAME="windscribe"
-UNPACK_PATH="/tmp/${PACKAGE_NAME}"
-OPT_PATH="/usr/lib/${PACKAGE_OPT_NAME}"
+# PACKAGE_NAME="Windscribe"
+# PACKAGE_OPT_NAME="windscribe"
+# UNPACK_PATH="/tmp/${PACKAGE_NAME}"
+# OPT_PATH="/usr/lib/${PACKAGE_OPT_NAME}"
 
-mkdir -p /var/opt
+# mkdir -p /var/opt
 
-curl -Lo windscribe.rpm https://windscribe.com/install/desktop/linux_rpm_x64
-rpm-ostree install windscribe.rpm
+# curl -Lo windscribe.rpm https://windscribe.com/install/desktop/linux_rpm_x64
+# rpm-ostree install windscribe.rpm
 
-mv "/opt/$PACKAGE_OPT_NAME" "$OPT_PATH"
+# mv "/opt/$PACKAGE_OPT_NAME" "$OPT_PATH"
 
-ln -s "${OPT_PATH}/Windscribe" /usr/bin
+# ln -s "${OPT_PATH}/Windscribe" /usr/bin
 
-# Register path symlink
-# We do this via tmpfiles.d so that it is created by the live system.
-# use \x20 for whitespace as spec.
-cat >/usr/lib/tmpfiles.d/windscribe.conf <<EOF
-L  /opt/windscribe /usr/lib/windscribe
-EOF
-'
+# # Register path symlink
+# # We do this via tmpfiles.d so that it is created by the live system.
+# # use \x20 for whitespace as spec.
+# cat >/usr/lib/tmpfiles.d/windscribe.conf <<EOF
+# L  /opt/windscribe /usr/lib/windscribe
+# EOF
 
 # Enable systemd unit(s)
 # systemctl enable windscribe-helper
