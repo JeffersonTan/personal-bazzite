@@ -76,7 +76,7 @@ ENV OS_VERSION=41
 
 # Copy build artifact
 # ARG HPLIP_VERSION="3.24.4" # HPLIP version that's used
-COPY --from=builder /root/rpmbuild/RPMS/x86_64/hplip-plugin-latest-1.x86_64.rpm /tmp
+# COPY --from=builder /root/rpmbuild/RPMS/x86_64/hplip-plugin-latest-1.x86_64.rpm /tmp
 
 ### 3. MODIFICATIONS
 ## make modifications desired in your image and install packages by modifying the build.sh script
